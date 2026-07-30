@@ -9,9 +9,9 @@ also doubles as a walkthrough of how it's put together and why.
 - **Backend:** Node.js + Express. No framework magic — a handful of
   small, single-purpose modules.
 - **Storage:** an in-memory `Map`, flushed to a JSON file on write and
-  reloaded on boot. See "Why not a real database?" below.
+  reloaded on boot.
 - **Frontend:** React (Vite) + Tailwind CSS.
-- **Tests:** Jest + Supertest (backend only — see "What I'd add next").
+- **Tests:** Jest + Supertest
 
 ## Running it
 
