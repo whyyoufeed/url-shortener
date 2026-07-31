@@ -4,12 +4,10 @@ Paste a long URL, get back a short one that redirects to it.
 
 ## Stack
 
-- **Backend:** Node.js + Express. No framework magic — a handful of
-  small, single-purpose modules.
-- **Storage:** an in-memory `Map`, flushed to a JSON file on write and
-  reloaded on boot. See "Why not a real database?" below.
+- **Backend:** Node.js + Express — a handful of small, single-purpose modules.
+- **Storage:** an in-memory `Map`, flushed to a JSON file on write and reloaded on boot.
 - **Frontend:** React (Vite) + Tailwind CSS.
-- **Tests:** Jest + Supertest (backend only — see "What I'd add next").
+- **Tests:** Jest + Supertest (backend).
 
 ## Running it
 
