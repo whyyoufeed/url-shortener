@@ -22,8 +22,8 @@ export default function Header() {
           Link shortener
         </p>
         <h1 className="mt-3 font-display text-[40px] font-bold leading-[1.03] tracking-[-0.02em] text-ink sm:text-[52px]">
-          Turn a sprawling URL into something you can{' '}
-          <em className="italic text-primary">say out loud.</em>
+          Long links, made short{' '}
+          <em className="italic text-primary">and shareable.</em>
         </h1>
         <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-soft sm:text-base">
           Paste a link below. You'll get one back that's shorter, trackable,

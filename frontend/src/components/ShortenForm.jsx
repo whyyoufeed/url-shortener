@@ -94,7 +94,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
           >
             <path d="M2 4l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
-          {showOptions ? 'Fewer options' : 'Customize — alias, expiry'}
+          {showOptions ? 'Fewer options' : 'Advanced options'}
         </button>
 
         {showOptions && (
@@ -104,7 +104,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
                 Custom alias <span className="font-normal text-ink-faint">(optional)</span>
               </label>
               <div className="flex items-center overflow-hidden rounded-[6px] border border-[#dfdce5] bg-surface transition-colors focus-within:border-primary">
-                <span className="whitespace-nowrap pl-3 pr-1 font-mono text-[11px] text-ink-faint">snip/</span>
+                <span className="whitespace-nowrap pl-3 pr-1 font-mono text-[11px] text-ink-faint">localhost/</span>
                 <input
                   id="alias"
                   type="text"

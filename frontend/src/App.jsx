@@ -63,7 +63,7 @@ function App() {
 
         <footer className="mt-16 text-center">
           <p className="font-mono text-[11px] text-ink-faint">
-            Built with Express + React · links persist across restarts
+            Built with Express + React
           </p>
         </footer>
       </main>
