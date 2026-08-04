@@ -35,6 +35,19 @@ function createApiRouter(store, baseUrl) {
     return res.json({ links });
   });
 
+  // GET /api/stats — aggregate totals across all links
+  router.get('/stats', (req, res) => {
+    const records = store.all();
+    const totalLinks = records.length;
+    const totalVisits = records.reduce((sum, r) => sum + (r.visits || 0), 0);
+    const top = records.reduce(
+      (best, r) => ((r.visits || 0) > (best ? best.visits : 0) ? r : best),
+      null,
+    );
+    const topLink = top && top.visits > 0 ? { code: top.code, visits: top.visits } : null;
+    return res.json({ totalLinks, totalVisits, topLink });
+  });
+
   // GET /api/links/:code
   router.get('/links/:code', (req, res) => {
     const record = store.findByCode(req.params.code);

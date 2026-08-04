@@ -112,7 +112,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
                   onChange={(e) => setAlias(e.target.value)}
                   placeholder="my-brand"
                   maxLength={32}
-                  className="flex-1 bg-transparent py-2.5 pr-3 font-mono text-sm text-ink placeholder:text-ink-faint focus:outline-none"
+                  className="flex-1 bg-transparent py-2.5 pr-3 font-mono text-[11px] text-ink-faint placeholder:text-ink-faint focus:outline-none"
                 />
               </div>
             </div>

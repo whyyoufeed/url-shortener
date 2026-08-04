@@ -108,6 +108,28 @@ describe('URL shortener API', () => {
     });
   });
 
+  describe('GET /api/stats', () => {
+    test('aggregates total links and visits', async () => {
+      const a = await request(app).post('/api/shorten').send({ url: 'https://example.com/a' });
+      await request(app).post('/api/shorten').send({ url: 'https://example.com/b' });
+      // visit the first link twice
+      await request(app).get(`/${a.body.code}`);
+      await request(app).get(`/${a.body.code}`);
+
+      const res = await request(app).get('/api/stats');
+      expect(res.status).toBe(200);
+      expect(res.body.totalLinks).toBe(2);
+      expect(res.body.totalVisits).toBe(2);
+      expect(res.body.topLink).toEqual({ code: a.body.code, visits: 2 });
+    });
+
+    test('reports no top link when nothing has been visited', async () => {
+      await request(app).post('/api/shorten').send({ url: 'https://example.com/unvisited' });
+      const res = await request(app).get('/api/stats');
+      expect(res.body.topLink).toBeNull();
+    });
+  });
+
   describe('GET /health', () => {
     test('reports ok', async () => {
       const res = await request(app).get('/health');

@@ -3,6 +3,7 @@ import Header from './components/Header';
 import ShortenForm from './components/ShortenForm';
 import ResultCard from './components/ResultCard';
 import RecentLinks from './components/RecentLinks';
+import StatsStrip from './components/StatsStrip';
 import { shortenUrl, fetchRecentLinks } from './api';
 
 function App() {
@@ -10,6 +11,7 @@ function App() {
   const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [links, setLinks] = useState([]);
+  const [statsKey, setStatsKey] = useState(0);
 
   const loadLinks = useCallback(async () => {
     try {
@@ -27,6 +29,7 @@ function App() {
       const data = await shortenUrl(url, options);
       setResult(data);
       loadLinks();
+      setStatsKey((k) => k + 1);
     } catch (err) {
       setError(err.message);
       setResult(null);
@@ -41,7 +44,7 @@ function App() {
 
   return (
     <div className="min-h-screen">
-      <section className="hero-wash relative overflow-hidden border-b border-[#efedf0]">
+      <section className="hero-wash relative overflow-hidden border-b border-border">
         <div className="mx-auto w-full max-w-3xl px-5 pb-28 pt-8 sm:pt-10">
           <Header />
         </div>
@@ -60,6 +63,8 @@ function App() {
         {result && <ResultCard result={result} />}
 
         <RecentLinks links={links} onDeleted={handleDeleted} />
+
+        <StatsStrip refreshKey={statsKey} />
 
         <footer className="mt-16 text-center">
           <p className="font-mono text-[11px] text-ink-faint">

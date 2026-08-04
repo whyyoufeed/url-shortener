@@ -22,6 +22,13 @@ export async function fetchRecentLinks() {
   return data.links;
 }
 
+export async function fetchStats() {
+  const response = await fetch(`${API_BASE}/api/stats`);
+  const data = await parseJsonSafe(response);
+  if (!response.ok) throw new Error(data?.error || 'Could not load stats.');
+  return data;
+}
+
 export async function deleteLink(code) {
   const response = await fetch(`${API_BASE}/api/links/${code}`, { method: 'DELETE' });
   const data = await parseJsonSafe(response);
