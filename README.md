@@ -54,10 +54,6 @@ npm test
 
 Validation runs twice: client-side for instant feedback, and again server-side, because the API never trusts the browser.
 
-## Scope
-
-I kept this focused on the brief: a solid, well-tested core shortening flow with a clean UI. I deliberately left out user accounts and authentication — the spec doesn't call for multi-user support, and adding auth without a real need would trade clarity for surface area. The persistence layer is a small `LinkStore` class with a stable interface, so swapping the JSON file for a database (or adding user-scoped links later) is a change to one module rather than a rewrite.
-
 ## Project structure
 
 ```
