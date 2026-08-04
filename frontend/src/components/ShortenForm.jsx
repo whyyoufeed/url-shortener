@@ -28,7 +28,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
   }
 
   return (
-    <div className="rounded-2xl border border-[#e8e4ee] bg-surface p-5 shadow-[0_16px_34px_rgba(56,43,97,0.10)] sm:p-6">
+    <div className="rounded-2xl border border-border bg-surface p-5 shadow-[0_16px_34px_rgba(22,35,26,0.10)] sm:p-6">
       <div className="mb-4 flex items-center gap-3">
         <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-primary-light text-primary" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
@@ -70,7 +70,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
           <button
             type="submit"
             disabled={isSubmitting || value.length === 0}
-            className="shrink-0 rounded-[9px] bg-primary px-6 py-3 font-display text-sm font-bold text-white shadow-[0_4px_10px_rgba(105,83,215,0.35)] transition-all hover:bg-primary-dark active:scale-[0.98] disabled:opacity-40 disabled:hover:bg-primary sm:min-w-[150px]"
+            className="shrink-0 rounded-[9px] bg-primary px-6 py-3 font-display text-sm font-bold text-white shadow-[0_4px_10px_rgba(31,107,59,0.35)] transition-all hover:bg-primary-dark active:scale-[0.98] disabled:opacity-40 disabled:hover:bg-primary sm:min-w-[150px]"
           >
             {isSubmitting ? 'Shortening…' : 'Shorten it'}
           </button>
@@ -112,7 +112,7 @@ export default function ShortenForm({ onSubmit, isSubmitting }) {
                   onChange={(e) => setAlias(e.target.value)}
                   placeholder="my-brand"
                   maxLength={32}
-                  className="flex-1 bg-transparent py-2.5 pr-3 font-mono text-[11px] text-ink-faint placeholder:text-ink-faint focus:outline-none"
+                  className="flex-1 bg-transparent py-2.5 pr-3 font-mono text-sm text-ink placeholder:text-ink-faint focus:outline-none"
                 />
               </div>
             </div>

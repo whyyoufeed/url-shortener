@@ -21,6 +21,7 @@ export default function ResultCard({ result }) {
   const percentShorter = Math.round(
     (1 - result.shortUrl.length / result.longUrl.length) * 100
   );
+  const isActuallyShorter = result.shortUrl.length < result.longUrl.length;
   const expiry = formatExpiry(result.expiresAt);
 
   async function handleCopy() {
@@ -32,7 +33,7 @@ export default function ResultCard({ result }) {
   }
 
   return (
-    <div className="animate-collapse mt-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_10px_24px_rgba(56,43,97,0.07)] sm:p-6">
+    <div className="animate-collapse mt-4 rounded-2xl border border-border bg-surface p-5 shadow-[0_10px_24px_rgba(22,35,26,0.07)] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ink-faint">Original</p>
         <div className="flex items-center gap-2">
@@ -46,9 +47,15 @@ export default function ResultCard({ result }) {
               custom alias
             </span>
           )}
-          <span className="rounded-full bg-accent-light px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-dark">
-            {percentShorter}% shorter
-          </span>
+          {isActuallyShorter ? (
+            <span className="rounded-full bg-accent-light px-2.5 py-0.5 font-mono text-[11px] font-medium text-accent-dark">
+              {percentShorter}% shorter
+            </span>
+          ) : (
+            <span className="rounded-full bg-canvas border border-border px-2.5 py-0.5 font-mono text-[11px] text-ink-soft">
+              already short
+            </span>
+          )}
         </div>
       </div>
 
@@ -59,7 +66,7 @@ export default function ResultCard({ result }) {
       <div className="my-4 flex items-center gap-3">
         <div className="h-px flex-1 bg-border" />
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path d="M8 2v10m0 0l4-4m-4 4L4 8" stroke="#b09fe0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M8 2v10m0 0l4-4m-4 4L4 8" stroke="#8fbfa0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
         <div className="h-px flex-1 bg-border" />
       </div>
@@ -79,7 +86,7 @@ export default function ResultCard({ result }) {
           className={`shrink-0 rounded-[9px] px-4 py-2 font-display text-sm font-semibold transition-all active:scale-[0.98] ${
             copied
               ? 'animate-pop bg-accent-light text-accent-dark'
-              : 'bg-primary text-white shadow-[0_4px_10px_rgba(105,83,215,0.30)] hover:bg-primary-dark'
+              : 'bg-primary text-white shadow-[0_4px_10px_rgba(31,107,59,0.30)] hover:bg-primary-dark'
           }`}
         >
           {copied ? 'Copied ✓' : 'Copy link'}
